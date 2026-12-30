@@ -1,5 +1,6 @@
 # Foldsmith
 
+[Try Hueform](https://clydo360.github.io/foldsmith/hueform/) · [Live examples](https://clydo360.github.io/foldsmith/#example)
 A web design skill for coding agents. Foldsmith starts from a visitor's decision and turns the detail that matters into the page's main visual or interaction. It covers responsive marketing sites, portfolios, editorial layouts and product launches.
 
 ## Install

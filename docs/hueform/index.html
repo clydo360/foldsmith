@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hueform — Mesh gradient studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:92%;max-width:1580px;font:16px Arial,Helvetica,sans;color:#151519;background:#fafaf8;letter-spacing:-.025em}
+button,a,label{cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit}a{text-decoration:none}button{padding:0;border:none;background:none}
+header,nav,.brand,.pill,.tools,.colors,.row,footer,.buttons{display:flex;align-items:center;gap:24px}
+header,footer,.row{justify-content:space-between}
+header{height:86px;border-bottom:1px solid #dedede;font-size:15px}
+.brand{font-size:26px;font-weight:700;letter-spacing:-.065em;gap:8px}
+.brand svg{width:34px;height:34px}
+nav{gap:34px}
+.pill{background:#18181b;color:white;padding:14px 22px;border-radius:50px;gap:14px;justify-content:center;font-weight:500}
+.pill:hover{background:#413ad5}
+nav a:hover,footer a:hover{text-decoration:underline}
+.intro{text-align:center;padding:clamp(44px,4.6vw,86px) 0 36px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(60px,7.6vw,130px);line-height:1;letter-spacing:-.082em;font-weight:500}
+em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.08em}
+p{color:#55555c;font-size:clamp(18px,1.45vw,23px);line-height:1.45;margin:20px auto 0;max-width:47ch;text-wrap:balance}
+.stage{position:relative;border-radius:24px;overflow:hidden;height:clamp(435px,39vw,690px);background:#6963ff;isolation:isolate}
+canvas{width:100%;height:100%;display:block}
+#art{cursor:grab;touch-action:pan-y}
+#art:active{cursor:grabbing}
+.tag{position:absolute;left:26px;top:24px;background:#12122590;color:white;border-radius:30px;padding:10px 16px;font-size:14px;pointer-events:none}
+.tools{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);padding:9px 10px 9px 19px;background:#fff;border-radius:50px;box-shadow:0 6px 28px #25124425;gap:16px;white-space:nowrap}
+.colors{gap:5px;padding-right:17px;border-right:1px solid #ddd}
+input[type=color]{width:31px;height:31px;appearance:none;border:1px solid #0001;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;background:none}
+input::-webkit-color-swatch-wrapper{padding:0}input::-webkit-color-swatch{border:none;border-radius:50%}
+.icon{width:36px;height:40px;display:grid;place-items:center;border-radius:20px}
+.icon:hover{background:#eee}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.below{padding-top:16px;font-size:14px;color:#595961}
+#presets,#faq{padding:100px 0}
+h2{font-size:clamp(40px,4.5vw,76px);font-weight:500;letter-spacing:-.066em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.grid canvas{height:auto;aspect-ratio:1.55;border-radius:16px;margin-bottom:15px;transition:transform .2s}
+.grid button:hover canvas{transform:translateY(-5px)}
+.grid .row{font-size:19px}
+#faq{display:grid;grid-template-columns:45% 55%;border-top:1px solid #ddd}
+details{padding:23px 0;border-bottom:1px solid #ddd}
+summary{cursor:pointer;list-style:none;font-size:21px;letter-spacing:-.04em}
+summary:after{content:'+';float:right}details[open] summary:after{content:'−'}
+details p{margin-left:0;font-size:17px}
+footer{border-top:1px solid #ddd;padding:30px 0}
+dialog{border:0;border-radius:24px;padding:30px;width:min(420px,94%);color:inherit}
+dialog::backdrop{background:#15112166;backdrop-filter:blur(6px)}
+dialog canvas{height:170px;border-radius:14px;margin:22px 0;object-fit:cover}
+dialog h2{font-size:32px}select{padding:11px;border-radius:8px;font:inherit;width:100%;margin:10px 0 20px}
+dialog .pill{width:100%}
+:focus-visible{outline:3px solid #1264ec;outline-offset:3px}
+@media(max-width:740px){
+nav{display:none}header{height:72px}.brand{font-size:22px}.pill{font-size:14px;padding:12px 16px;gap:8px}
+h1{font-size:clamp(53px,13.8vw,80px);text-wrap:balance}h1 em{display:block}
+.intro{padding:40px 0 28px}p{font-size:17px;margin-top:16px}
+.stage{height:430px;border-radius:18px}.tag{top:16px;left:16px}
+.tools{gap:4px;padding:7px 9px;bottom:16px}.colors{gap:3px;padding-right:7px}
+input[type=color]{width:clamp(21px,6.3vw,30px);height:clamp(21px,6.3vw,30px)}
+.tools .pill{padding:12px}.tools .pill svg{display:none}.icon{width:30px}
+.below{font-size:12px;gap:6px}.grid,#faq{grid-template-columns:1fr;gap:28px}
+#presets,#faq{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html.embed body{width:100%;max-width:none}
+.embed header,.embed footer,.embed main> :not(#studio),.embed .below{display:none}
+.embed .stage{height:100vh;border-radius:0}
+</style>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed')</script>
+<header><a href="#" class="brand"><svg viewBox="0 0 36 36" fill="currentColor" style="fill:currentColor;stroke:none"><path d="M0 18Q0 1 17 1V18Q17 35 0 35ZM19 18Q19 1 36 1V18Q36 35 19 35Z"/></svg>Hueform</a>
+<nav><a href="#studio">Studio</a><a href="#presets">Presets</a><a href="#faq">FAQ</a></nav>
+<a href="#studio" class="pill">Open studio <span>↘</span></a></header>
+<main>
+<div class="intro"><h1>Gradients in <em>motion.</em></h1><p>Shape flowing mesh gradients in your browser. Mix colors, find your frame, and export it for free.</p></div>
+<section id="studio" aria-label="Gradient studio">
+<div class="stage"><canvas id="art" aria-label="Interactive mesh gradient. Drag horizontally or use the play and shuffle buttons."></canvas>
+<span class="tag" id="name">01 &nbsp; / &nbsp; Afterglow</span>
+<div class="tools"><div class="colors"></div>
+<button class="icon" id="shuffle" aria-label="Shuffle shape" title="Shuffle shape"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c5 0 7-12 12-12h3m-3-3 3 3-3 3"/></svg></button>
+<button class="icon" id="play" aria-label="Play motion" title="Play or pause"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4L20 12 6 20Z"/></svg></button>
+<button class="pill" id="export">Export <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button></div></div>
+<div class="row below"><span>↔ &nbsp; Drag to reshape</span><button id="reset">Reset gradient ↺</button></div>
+</section>
+<section id="presets"><h2>Pick a starting point.</h2><div class="grid"></div></section>
+<section id="faq"><h2>Good to know.</h2><div>
+<details open><summary>How do I change the shape?</summary><p>Drag across the artwork to bend the color bands. Press play to explore more shapes, then pause on the frame you like. Select any swatch to change its color.</p></details>
+<details><summary>What can I export?</summary><p>Export a still PNG for a widescreen background, square post or portrait story. Preview the framing before downloading.</p></details>
+<details><summary>Where does my work go?</summary><p>Your design stays in this tab. Download your image before closing or refreshing the page. No account or upload is needed.</p></details>
+</div></section></main>
+<footer><strong>Hueform</strong><a href="#">Back to top ↑</a></footer>
+<dialog><div class="row"><h2>Export gradient</h2><button aria-label="Close" id="close">✕</button></div><canvas id="preview"></canvas><label>PNG dimensions<select id="size"><option value="1920,1080">Desktop · 1920 × 1080</option><option value="1080,1080">Square · 1080 × 1080</option><option value="1080,1920">Story · 1080 × 1920</option></select></label><button class="pill" id="download">Download PNG ↓</button></dialog>
+<script src="studio.js"></script></html>
