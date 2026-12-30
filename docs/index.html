@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldsmith — A web design skill for coding agents</title>
+<meta name="description" content="Give your coding agent a method for designing responsive websites around what visitors need to see.">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="#"><svg width="33" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 1h32L22 11H0zm0 12h23L13 23H0zm0 12h10L0 32Z"/></svg>Foldsmith</a>
+<nav><a href="#example">Example</a><a href="#method">Method</a><a href="#install">Install</a></nav>
+<a class="repo" href="https://github.com/clydo360/foldsmith">GitHub ↗</a></header>
+<main>
+<section class="hero">
+<div><small><i></i> Web design skill &nbsp; / &nbsp; v1.0</small>
+<h1>Foldsmith</h1>
+<p>Give your coding agent an eye for layout, typography and interaction. Build websites that show visitors how your product works.</p>
+<button class="copy" data-copy><code>npx skills add clydo360/foldsmith</code><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-label="Copy command"><rect x="7" y="7" width="10" height="11" rx="1"/><path d="M4 13H2V2H13V4"/></svg></button>
+<div class="note">Works with Codex, Claude Code, Cursor <a href="#install">and more ↘</a></div></div>
+<figure><svg id="sculpture" viewBox="-310 -310 620 620" aria-hidden="true"></svg>
+<figcaption><label for="twist">01 / Twist</label><input type="range" id="twist" min="0" max="180" value="105"><output for="twist">105°</output></figcaption></figure>
+</section>
+<section id="example"><div class="bar"><small>01 &nbsp; / &nbsp; Live example</small><span>Interactive type specimen</span></div>
+<div class="type"><div class="bar"><b>Forma</b><span>Type study &nbsp; — &nbsp; 01</span></div>
+<input aria-label="Edit specimen text" id="sample" maxlength="22" value="Overprint" spellcheck="false">
+<div class="controls"><label>Width <input type="range" min="45" max="100" value="90" id="width"></label><button id="italic" aria-pressed="false">Italic</button><button id="reset">Reset ↺</button></div></div>
+<p>How would your headline look here? Type your own words above and adjust the width. Foldsmith puts that decision at the center of the page.</p></section>
+<section id="method"><small>02 &nbsp; / &nbsp; Method</small><h2>What changes in the design?</h2>
+<details open><summary>Start with a visitor’s question</summary><p>A musician wants to hear the effect of a filter. A studio client wants to see how a repair holds up close. The answer determines what gets the most space.</p></details>
+<details><summary>Let the product shape the layout</summary><p>A playhead can line up captions with a recording. A repair seam can divide two photographs. Foldsmith looks for a detail that gives the page its own structure.</p></details>
+<details><summary>Recompose for smaller screens</summary><p>The agent checks what stays legible on a phone, keeps controls near their results and tests the main action with a keyboard when browser tools are available.</p></details></section>
+<section id="install"><small>03 &nbsp; / &nbsp; Install</small><h2>Try Foldsmith.</h2><p>With Node.js installed, run this in your project and choose your agent. The Skills CLI supports Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI, Windsurf and <a href="https://github.com/vercel-labs/skills#supported-agents">more agents</a>.</p>
+<div id="command"></div><p>Start a new session and try this prompt.</p>
+<button data-copy class="prompt"><span>Use Foldsmith to build a homepage for a restoration studio. Let visitors compare a repair up close before they request an estimate.</span><b>Copy ↗</b></button></section>
+</main><footer>Foldsmith &nbsp; © 2026 <a href="#">Back to top ↑</a></footer>
+<div role="status"></div>
+<script src="app.js"></script></html>

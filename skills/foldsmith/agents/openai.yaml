@@ -1,0 +1,4 @@
+interface:
+  display_name: "Foldsmith"
+  short_description: "Design responsive sites around interactive examples"
+  default_prompt: "Use $foldsmith to design and build a responsive homepage around the strongest evidence for our offer."
