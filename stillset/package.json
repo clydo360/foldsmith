@@ -1,0 +1,19 @@
+{
+  "name": "stillset",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node verify.js",
+    "build": "esbuild app.js --bundle --minify --outfile=../docs/stillset/cloud.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "esbuild": "0.28.2"
+  },
+  "private": "true"
+}
